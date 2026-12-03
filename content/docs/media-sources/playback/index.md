@@ -55,7 +55,19 @@ Boppa calls `resolve` once each time a track starts. It receives:
 | `progressive` | The container, one byte range at a time. | The bytes need custom requests, headers, or decoding. |
 | `fragmented` | The container, one fragment at a time. | The media is fragmented MP4 or packed audio, and seeking and duration must be exact. |
 
-`resolve` has up to 10 minutes to settle. A thrown error stops the track and shows the error's message.
+`resolve` has up to 10 minutes to settle. A thrown error stops the track.
+
+### Unavailable tracks
+
+When the track no longer exists, for example because it was deleted or taken down, throw an error with `code` set to `"unavailable"`:
+
+```js
+const error = new Error("This song was removed by the uploader")
+error.code = "unavailable"
+throw error
+```
+
+Boppa skips to the next track in the queue and shows the user an alert with the message. Alerts stack, one per track, so tracks skipped from the lock screen are all waiting when the user comes back to the app. If every track in the queue is unavailable, Boppa stops after one pass. The message is optional.
 
 ## Stream descriptors
 
@@ -173,7 +185,7 @@ error.fatal = true
 throw error
 ```
 
-Prefixing the message with `non-retryable:` works the same way. Boppa then stops the track and shows the message, without the prefix.
+Prefixing the message with `non-retryable:` works the same way. Boppa then stops the track. An error with `code: "unavailable"` also stops the track without retrying, but only `resolve` [skips to the next track](#unavailable-tracks).
 
 ## Now Playing
 
