@@ -55,7 +55,7 @@ Boppa calls `resolve` once each time a track starts. It receives:
 | `progressive` | The container, one byte range at a time. | The bytes need custom requests, headers, or decoding. |
 | `fragmented` | The container, one fragment at a time. | The media is fragmented MP4 or packed audio, and seeking and duration must be exact. |
 
-`resolve` has up to 10 minutes to settle. A thrown error stops the track.
+`resolve` has up to 10 minutes to settle. A thrown error stops playback and clears the queue, and Boppa shows the user an alert with the error's message. Throw an `Error` with a message written for the user, such as one that says to sign in again.
 
 ### Unavailable tracks
 
@@ -131,7 +131,7 @@ return {
 | `chunkBytes` | The most bytes Boppa asks for in a single `pull`. Defaults to `65536`. |
 | `handle` | Any value. Boppa keeps it and passes it back to every stream handler for this stream. Use it to carry whatever the stream handlers need, such as a signed URL or a decryption key. |
 
-An invalid descriptor, for example a `progressive` stream without `contentLength`, stops the track with a message naming the missing field.
+An invalid descriptor, for example a `progressive` stream without `contentLength`, stops playback with an alert naming the missing field.
 
 ## Stream handlers
 
@@ -185,7 +185,7 @@ error.fatal = true
 throw error
 ```
 
-Prefixing the message with `non-retryable:` works the same way. Boppa then stops the track. An error with `code: "unavailable"` also stops the track without retrying, but only `resolve` [skips to the next track](#unavailable-tracks).
+Prefixing the message with `non-retryable:` works the same way. Boppa then stops playback and shows the message in an alert, without the prefix. An error with `code: "unavailable"` also stops the track without retrying, but only `resolve` [skips to the next track](#unavailable-tracks).
 
 ## Now Playing
 
