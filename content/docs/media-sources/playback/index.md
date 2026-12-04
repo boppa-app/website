@@ -55,7 +55,7 @@ Boppa calls `resolve` once each time a track starts. It receives:
 | `progressive` | The container, one byte range at a time. | The bytes need custom requests, headers, or decoding. |
 | `fragmented` | The container, one fragment at a time. | The media is fragmented MP4 or packed audio, and seeking and duration must be exact. |
 
-`resolve` has up to 10 minutes to settle. A thrown error stops playback and clears the queue, and Boppa shows the user an alert with the error's message. Throw an `Error` with a message written for the user, such as one that says to sign in again.
+`resolve` has up to 10 minutes to settle. A thrown error stops playback and clears the queue, and Boppa shows the user an alert with the error's message. Throw an `Error` with a message written for the user.
 
 ### Unavailable tracks
 
