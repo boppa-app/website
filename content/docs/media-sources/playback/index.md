@@ -67,7 +67,7 @@ error.code = "unavailable"
 throw error
 ```
 
-Boppa skips to the next track in the queue and shows the user an alert with the message. Alerts stack, one per track, so tracks skipped from the lock screen are all waiting when the user comes back to the app. If every track in the queue is unavailable, Boppa stops after one pass. The message is optional.
+Boppa shows the user an alert with the message. If the track was reached from the queue or by skipping, Boppa moves on to the next track in the queue. If the user started it from anywhere else, Boppa stops playback. Alerts stack, one per track, so tracks skipped from the lock screen are all waiting when the user comes back to the app. If every track in the queue is unavailable, Boppa stops after one pass. The message is optional.
 
 ## Stream descriptors
 
@@ -185,7 +185,7 @@ error.fatal = true
 throw error
 ```
 
-Prefixing the message with `non-retryable:` works the same way. Boppa then stops playback and shows the message in an alert, without the prefix. An error with `code: "unavailable"` also stops the track without retrying, but only `resolve` [skips to the next track](#unavailable-tracks).
+Prefixing the message with `non-retryable:` works the same way. Boppa then stops playback and shows the message in an alert, without the prefix. An error with `code: "unavailable"` also stops the track without retrying, but only `resolve` [reports the track as unavailable](#unavailable-tracks).
 
 ## Now Playing
 

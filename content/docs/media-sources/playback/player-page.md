@@ -90,7 +90,7 @@ The page reports playback state back to Boppa by calling `boppa.postEvent(eventO
 | `"progress"` | The current playback position has changed. | `currentTime`, `duration` (seconds). |
 | `"duration"` | The track's duration has been resolved. | `value` (seconds). |
 | `"finish"` | The track has finished playing. Boppa advances to the next track in the queue. | None. |
-| `"error"` | Playback has failed. Boppa stops playback, clears the queue, and shows the user an alert with the message. With `code: "unavailable"`, Boppa instead tells the user the track is unavailable and skips to the next one. | `message` (string), optional `code`. |
+| `"error"` | Playback has failed. Boppa stops playback, clears the queue, and shows the user an alert with the message. With `code: "unavailable"`, Boppa instead tells the user the track is unavailable, then skips or stops as [Unavailable tracks](/docs/media-sources/playback#unavailable-tracks) describes. | `message` (string), optional `code`. |
 
 Every one of these can also carry `loadToken`, echoing the value from the `trackData` the event pertains to:
 
